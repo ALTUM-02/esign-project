@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/martin/media/Projects/esign-project/esign-backend/venv
+set -gx VIRTUAL_ENV /home/altum02/myproject/esign-project/esign-backend/venv
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

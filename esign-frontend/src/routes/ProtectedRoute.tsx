@@ -1,20 +1,27 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
-type Props = {
-  children: React.ReactNode;
-};
+/** Only for signed-in users; others are sent to /login */
+export const ProtectedRoute = () => {
+  const { isAuthenticated } = useAuth();
+  const location = useLocation();
 
-const ProtectedRoute = ({
-  children,
-}: Props) => {
-  const token =
-    localStorage.getItem("token");
-
-  if (!token) {
-    return <Navigate to="/login" />;
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
-  return children;
+  return <Outlet />;
+};
+
+/** Only for signed-out users (login / register); others go to the dashboard */
+export const GuestRoute = () => {
+  const { isAuthenticated } = useAuth();
+
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <Outlet />;
 };
 
 export default ProtectedRoute;

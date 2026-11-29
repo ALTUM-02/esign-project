@@ -1,4 +1,4 @@
-#!/home/martin/media/Projects/esign-project/esign-backend/venv/bin/python3.12
+#!/home/altum02/myproject/esign-project/esign-backend/venv/bin/python3
 import sys
 from django.core.management import execute_from_command_line
 if __name__ == '__main__':
