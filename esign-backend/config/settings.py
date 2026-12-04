@@ -111,7 +111,7 @@ DATABASES = {
     }
 }
 
-AUTH_USER_MODEL = "authentication.User"
+AUT_USER_MODEL = "authentication.User"
 
 
 # Password validation
